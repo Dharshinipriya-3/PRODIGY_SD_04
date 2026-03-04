@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sudoku Solver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>🧩 Sudoku Solver</h2>
+
+    <form method="POST">
+        <table>
+            {% for i in range(9) %}
+            <tr>
+                {% for j in range(9) %}
+                <td>
+                    <input type="number" min="1" max="9"
+                           name="cell-{{i}}-{{j}}"
+                           value="{{ board[i][j] if board[i][j] != 0 else '' }}">
+                </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+
+        <button type="submit">Solve Sudoku</button>
+    </form>
+</div>
+
+</body>
+</html>
